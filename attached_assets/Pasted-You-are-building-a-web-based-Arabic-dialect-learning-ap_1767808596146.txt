@@ -1,0 +1,188 @@
+You are building a web-based Arabic dialect learning app focused on fast, low-friction vocabulary lookup and comparison.
+
+The app is web-first, optimized for desktop and mobile browsers, and should feel instant and lightweight.
+
+Core Goal
+
+Enable the user to paste Arabic text, highlight any word or sentence, and immediately:
+
+understand its meaning and pronunciation
+
+see which dialect(s) it belongs to
+
+optionally explore deeper cross-dialect comparisons
+
+save words for future review and flashcards
+
+Key Design Principles
+
+Speed first: Instant feedback on highlight (no blocking UI).
+
+Progressive disclosure: Minimal info immediately, deeper analysis only on demand.
+
+Clean UI: Avoid clutter, avoid mode-heavy interfaces.
+
+Word-level intelligence: Dialect detection and comparison happens per word, not per text.
+
+Context System
+
+Provide a Context selector with the following options:
+
+Auto (default)
+
+Quran
+
+MSA
+
+Egyptian
+
+Levantine
+
+Contexts act as biases, not hard locks.
+
+They influence interpretation priority
+
+They must still allow mixed dialect detection within the same text
+
+Auto context should attempt to infer likely dialect(s) from the text.
+
+Text Input
+
+Large Arabic-friendly paste box
+
+Supports text with or without tashkeel/tanween
+
+Arabic text should render clearly and be selectable
+
+Highlight Interaction (Critical)
+
+When the user highlights a word or short phrase:
+
+Stage 1: Quick Card (must be fast)
+
+Display immediately:
+
+Arabic word (as pasted)
+
+Simple romanized pronunciation (English letters)
+
+Primary English meaning (1–2 glosses)
+
+Likely dialect(s) (e.g., Egyptian, MSA, Mixed)
+
+This stage should:
+
+be extremely fast
+
+rely on caching and lightweight analysis
+
+never block the UI
+
+Include a clear action:
+“Analyze more” (or similar)
+
+Stage 2: Deep Analysis (on demand)
+
+When “Analyze more” is clicked, asynchronously load:
+
+Dialect comparison table:
+
+Quranic / MSA
+
+Egyptian
+
+Levantine
+
+For each:
+
+spelling
+
+pronunciation
+
+meaning or closest equivalent
+
+confidence level
+
+Tashkeel and tanween analysis:
+
+If absent, show NA
+
+Usage notes (formal, colloquial, poetic, etc.)
+
+Use skeleton loaders or placeholders while loading.
+
+Linguistic Handling
+
+Always separate:
+
+surface form (exact pasted text)
+
+normalized form (no diacritics, normalized letters)
+
+If tashkeel/tanween is present, analyze it
+
+If absent, rely on normalized form and mark diacritics as NA
+
+Dialect equivalents should:
+
+Allow multi-word phrases
+
+Explicitly state when no clean equivalent exists
+
+Avoid forced or hallucinated mappings
+
+Saving & Learning
+
+Allow saving words from either quick or deep view
+
+Track:
+
+frequency of lookups
+
+words repeatedly analyzed
+
+Prepare data for future flashcards and review statistics
+
+Performance Expectations
+
+Quick Card should feel instant (<300ms perceived)
+
+Deep analysis can be slower but must be non-blocking
+
+Use caching aggressively for previously analyzed words
+
+Technical Constraints
+
+Web app only (no native mobile)
+
+Clean, modular frontend
+
+Clear separation between:
+
+UI
+
+linguistic analysis
+
+cached data
+
+Design Freedom
+
+You have flexibility over:
+
+layout
+
+colors
+
+typography
+
+animations
+
+As long as:
+
+the interface stays minimal
+
+the highlight → instant understanding flow is preserved
+
+the app never feels slow or cluttered
+
+Build for clarity, speed, and extensibility. Prioritize the learning experience over visual novelty.
